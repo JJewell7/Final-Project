@@ -1,72 +1,83 @@
 import pygame
+from bow import Bow, ARROW_SPEED
+from arrow import Arrow
+
 pygame.init()
 
 def quit_game():
     pygame.quit()
     exit(0)
 
-
+clock = pygame.time.Clock()
 
 screen = pygame.display.set_mode((640,640))
 pygame.display.set_caption("Archer Apocalypse")
 
 
-myfont = pygame.font.Font("Game Bubble.ttf",85)
-text = myfont.render("Archer Apocalypse", True, (238,40,138))
+myfont = pygame.font.Font("ARMY RUST.ttf",80)
+text = myfont.render("Archer Apocalypse", True, (41,143,49))
 text_rect = text.get_rect()
 text_rect.center = (320,320)
 print(text_rect)
 
-myfont = pygame.font.Font("Game Bubble.ttf",30)
-text2 = myfont.render("Press Spacebar to Begin", True, (238,40,138))
+myfont = pygame.font.Font("ARMY RUST.ttf",30)
+text2 = myfont.render("Press Spacebar to Begin!", True, (41,143,49))
 text2_rect = text2.get_rect()
 text2_rect.center = (320,380)
 print(text2_rect)
 
-#Game Intro
-
-running = True
+running =True
 while running:
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             quit_game()
-        
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            running = False
-        
-    screen.fill((33,52,139))
+        if event.type ==pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            running =False
+            
+    screen.fill((125,95,49))
     screen.blit(text,text_rect)
-    screen.blit(text2,text2_rect)
-            
-
-running = True
-while running:
-    
-    for event in  pygame.event.get():
-        if event.type == pygame.QUIT:
-            quit_game()
-            
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            running = False
-    
-           
-    text3 = myfont.render("Game Over!", True, (0,0,0))
-    text3_rect = text3.get_rect()
-    text3_rect.center = (320,320)
-    print(text3_rect)
-
-    text4 = myfont.render("Press Spacebar to Exit", True, (0,0,0))
-    text4_rect = text4.get_rect()
-    text4_rect.center = (320,380)
-    print(text4_rect)
-    
-    screen.fill((255,0,0))
-    screen.blit(text3,text3_rect)
-    screen.blit(text4, text4_rect)
+    screen.blit(text2, text2_rect)
     
     pygame.display.flip()
+    clock.tick(60)
+
+#Game Intro
+
+running = True
+bow =Bow((320,320))
+arrows=pygame.sprite.Group()
+blue = (0,128,255)
+
+while running:
     
-   
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            quit_game()
+       
+        bow.handle_event(event)
         
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            arrow_x = bow.x + (bow.vx/ARROW_SPEED) *64
+            arrow_y = bow.y +(bow.vy/ARROW_SPEED) *64
+            arrow = Arrow((arrow_x,arrow_y),bow.vx,bow.vy)
+            arrows.add(arrow)
+            
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            running=False
+            
+    arrows.update()
+    
+    screen.fill(blue)
+    bow.draw(screen)
+    
+    for arrow in arrows:
+        arrow.draw(screen)
+           
+    
+    pygame.display.flip()
+    clock.tick(60)
+    
 pygame.quit()
+                          
+        
