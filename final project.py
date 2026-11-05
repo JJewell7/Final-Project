@@ -1,6 +1,7 @@
 import pygame
 from bow import Bow, ARROW_SPEED
 from arrow import Arrow
+from player import Player
 
 pygame.init()
 
@@ -46,6 +47,7 @@ while running:
 
 running = True
 bow =Bow((320,320))
+player = Player(200,300)
 arrows=pygame.sprite.Group()
 blue = (0,128,255)
 
@@ -69,6 +71,8 @@ while running:
     arrows.update()
     
     screen.fill(blue)
+    player.update()
+    player.draw(screen)
     bow.draw(screen)
     
     for arrow in arrows:
