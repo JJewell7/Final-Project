@@ -1,5 +1,7 @@
 import pygame
 
+PLAYER_SPEED =5
+
 class Player(pygame.sprite.Sprite):
     def __init__(self, x,y):
         super().__init__()
@@ -12,23 +14,67 @@ class Player(pygame.sprite.Sprite):
         self.arm = (276,0,28,66)
         self.legs =(214,119,28,56)
         
-        self.rect = pygame.Rect(x,y,64,96)
+        self.rect = pygame.Rect(x+8,y,85,161)
         
         self.vx = 0
         self.vy = 0
+    
+    def handle_event(self,event):
+        
+        if event.type == pygame.KEYDOWN:
+            
+            if event.key == pygame.K_w:
+                self.vy= - PLAYER_SPEED
+                
+            if event.key == pygame.K_s:
+                self.vy= PLAYER_SPEED
+                
+            if event.key == pygame.K_a:
+                self.vx= - PLAYER_SPEED
+                
+            if event.key == pygame.K_d:
+                self.vx= PLAYER_SPEED
+                
+        if event.type == pygame.KEYUP:
+            
+            if event.key == pygame.K_w:
+                self.vy= 0
+                
+            if event.key == pygame.K_s:
+                self.vy= 0
+                
+            if event.key == pygame.K_a:
+                self.vx= 0
+                
+            if event.key == pygame.K_d:
+                self.vx= 0
         
     def update(self):
         self.rect.x += self.vx
         self.rect.y += self.vy
         
     def draw (self,screen):
-        x = self.rect.x
+        x = self.rect.x-8
         y = self.rect.y
         
-        screen.blit(self.image,(x+16,y),self.head)
-        screen.blit(self.image,(x+16,y+30),self.body)
-        screen.blit(self.image,(x,y+32),self.arm)
-        screen.blit(self.image,(x+16,y+60),self.legs)
+        #Draw 2 Legs
+        screen.blit(self.image,(x+23,y+105),self.legs)
+        screen.blit(self.image,(x+48,y+105),self.legs)
+        
+        #Draw Body
+        screen.blit(self.image,(x+22,y+55),self.body)
+        
+        #Draw 2 Arms
+        screen.blit(self.image,(x+8,y+60),self.arm)
+        screen.blit(self.image,(x+65,y+60),self.arm)
+        
+        #Draw Head
+        screen.blit(self.image,(x+17,y),self.head)
+        
+        pygame.draw.rect(screen,(255,0,0),self.rect,2)
+
+        
+        
         
     
     

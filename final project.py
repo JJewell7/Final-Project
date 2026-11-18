@@ -33,6 +33,7 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             quit_game()
+        
         if event.type ==pygame.KEYDOWN and event.key == pygame.K_SPACE:
             running =False
             
@@ -46,8 +47,8 @@ while running:
 #Game Intro
 
 running = True
-bow =Bow((320,320))
 player = Player(200,300)
+bow =Bow((player.rect.left,player.rect.y+105))
 arrows=pygame.sprite.Group()
 blue = (0,128,255)
 
@@ -56,6 +57,7 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             quit_game()
+        player.handle_event(event)
        
         bow.handle_event(event)
         
@@ -72,6 +74,10 @@ while running:
     
     screen.fill(blue)
     player.update()
+    bow.x = player.rect.left
+    bow.y = player.rect.y+105
+    bow.rect.center = (bow.x,bow.y)
+    
     player.draw(screen)
     bow.draw(screen)
     
