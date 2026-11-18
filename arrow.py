@@ -6,8 +6,11 @@ class Arrow(pygame.sprite.Sprite):
     def __init__(self,position,vx,vy):
         super().__init__()
         
-        self.image = pygame.image.load("spritesheet_items.png")
+        self.image = pygame.image.load("spritesheet_items.png").convert_alpha()
         self.arrow = (768,768,128,128)
+        
+        self.orig_image = self.image.subsurface(self.arrow).copy()
+        self.image = self.orig_image
         self.rect = pygame.Rect(0,0,128,128)
         
         
@@ -16,11 +19,15 @@ class Arrow(pygame.sprite.Sprite):
         self.x = self.rect.centerx
         self.y = self.rect.centery
         self.vx = vx
-        self.vy = vy     
+        self.vy = vy
+        
+        degrees = math.degrees(math.atan2(self.vy,self.vx))
+        self.image = pygame.transform.rotate(self.orig_image,-degrees -45)
+        self.rect=self.image.get_rect(center=position)
     
     def draw(self,screen):
     
-        screen.blit(self.image,self.rect.topleft,self.arrow)
+        screen.blit(self.image,self.rect)
         
          
     

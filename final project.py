@@ -2,6 +2,7 @@ import pygame
 from bow import Bow, ARROW_SPEED
 from arrow import Arrow
 from player import Player
+from zombie import Zombie
 
 pygame.init()
 
@@ -48,6 +49,8 @@ while running:
 
 running = True
 player = Player(200,300)
+zombie = Zombie(400,300)
+zombie_alive = True
 bow =Bow((player.rect.left,player.rect.y+105))
 arrows=pygame.sprite.Group()
 blue = (0,128,255)
@@ -58,8 +61,9 @@ while running:
         if event.type == pygame.QUIT:
             quit_game()
         player.handle_event(event)
-       
         bow.handle_event(event)
+       
+       
         
         if event.type == pygame.MOUSEBUTTONDOWN:
             arrow_x = bow.x + (bow.vx/ARROW_SPEED) *64
@@ -71,14 +75,30 @@ while running:
             running=False
             
     arrows.update()
+    player.update()
+    
+    if zombie_alive:
+        zombie.update(player)
+    
+    if zombie_alive:  
+        for arrow in arrows:
+            if arrow.rect.colliderect(zombie.rect):
+                zombie.health -= 1
+                arrow.kill()
+                
+                if zombie.health <= 0:
+                    zombie_alive = False
+                    break
     
     screen.fill(blue)
-    player.update()
     bow.x = player.rect.left
     bow.y = player.rect.y+105
     bow.rect.center = (bow.x,bow.y)
     
     player.draw(screen)
+    if zombie_alive:
+        zombie.draw(screen)
+    
     bow.draw(screen)
     
     for arrow in arrows:
@@ -86,8 +106,9 @@ while running:
            
     
     pygame.display.flip()
-    clock.tick(60)
-    
+
+    clock.tick(60)  
 pygame.quit()
+
                           
         

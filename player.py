@@ -1,4 +1,5 @@
 import pygame
+import math
 
 PLAYER_SPEED =5
 

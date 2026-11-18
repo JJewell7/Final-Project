@@ -1,24 +1,20 @@
 import pygame
 import math
 
-ARROW_SPEED = 5
+ARROW_SPEED = 10
 
 class Bow(pygame.sprite.Sprite):
     def __init__(self,position):
         super().__init__()
         
         self.orig_image = pygame.image.load("bowArrow.png").convert_alpha()
-        self.image = self.orig_image
+        self.image = pygame.transform.rotate(self.orig_image,135)
         self.rect = self.image.get_rect(center=position)
         
         self.x = self.rect.centerx
         self.y = self.rect.centery
         self.vx = 0
-        self.vy = 0   
-    
-    def draw(self,screen):
-    
-        screen.blit(self.image,self.rect)
+        self.vy = 0
         
     def handle_event(self,event):
         if event.type == pygame.MOUSEMOTION:
@@ -27,10 +23,9 @@ class Bow(pygame.sprite.Sprite):
             
             self.vy = -1*ARROW_SPEED*math.sin(rad_angle)
             self.vx = ARROW_SPEED*math.cos(rad_angle)
-            self.image = pygame.transform.rotate(self.orig_image,degrees)
-            self.rect = self.image.get_rect(center=(self.x,self.y))
             print(f"Angle={degrees}, vx={self.vx}, vy={self.vy}")
      
+         
 
         
     
@@ -48,6 +43,16 @@ class Bow(pygame.sprite.Sprite):
         rad_angle = math.atan2(delta_y,delta_x)
         degrees = math.degrees(rad_angle)
         return degrees
+    
+    def draw(self,screen):
+    
+        screen.blit(self.image,self.rect)
+        
+         
+
+        
+    
+   
         
             
 
