@@ -72,7 +72,7 @@ class Player(pygame.sprite.Sprite):
         #Draw Head
         screen.blit(self.image,(x+17,y),self.head)
         
-        pygame.draw.rect(screen,(255,0,0),self.rect,2)
+        
 
         
         

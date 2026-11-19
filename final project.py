@@ -1,4 +1,5 @@
 import pygame
+import random
 from bow import Bow, ARROW_SPEED
 from arrow import Arrow
 from player import Player
@@ -46,7 +47,6 @@ while running:
     clock.tick(60)
 
 #Game Intro
-
 running = True
 player = Player(200,300)
 zombie = Zombie(400,300)
@@ -88,7 +88,17 @@ while running:
                 
                 if zombie.health <= 0:
                     zombie_alive = False
-                    break
+                
+                    while True:
+                        zombie_x=random.randint(0,547)
+                        zombie_y = random.randint(0,479)
+                    
+                        zombie = Zombie(zombie_x,zombie_y)
+                    
+                        if not zombie.rect.colliderect(player.rect):
+                            break
+                zombie_alive = True
+                break
     
     screen.fill(blue)
     bow.x = player.rect.left

@@ -59,6 +59,6 @@ class Zombie(pygame.sprite.Sprite):
     #Draw Zombie Head
         screen.blit(self.image,(x+17,y),self.zom_head)
         
-        pygame.draw.rect(screen,(255,0,0),self.rect,2)
+        
 
 

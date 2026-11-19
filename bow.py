@@ -17,7 +17,7 @@ class Bow(pygame.sprite.Sprite):
         self.vy = 0
         
     def handle_event(self,event):
-        if event.type == pygame.MOUSEMOTION:
+        if event.type == pygame.MOUSEBUTTONDOWN:
             degrees = self.get_angle(event.pos)
             rad_angle = math.radians(degrees)
             
