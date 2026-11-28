@@ -12,8 +12,14 @@ def quit_game():
     exit(0)
 
 clock = pygame.time.Clock()
+SCREEN_X = 640
+SCREEN_Y = 640
+WORLD_X = 1280
+WORLD_Y = 1280
+screen = pygame.display.set_mode((SCREEN_X, SCREEN_Y))
+world = pygame.Surface((WORLD_X, WORLD_Y))
 
-screen = pygame.display.set_mode((640,640))
+ 
 pygame.display.set_caption("Archer Apocalypse")
 
 
@@ -53,7 +59,15 @@ zombie = Zombie(400,300)
 zombie_alive = True
 bow =Bow((player.rect.left,player.rect.y+105))
 arrows=pygame.sprite.Group()
-blue = (0,128,255)
+
+terrain = pygame.image.load("spritesheet_tiles.png").convert_alpha()
+dark_grass = (640,128,128,128)
+light_grass = (768,128,128,128)
+
+
+
+camera_x = 0
+camera_y=0
 
 while running:
     
@@ -74,8 +88,24 @@ while running:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running=False
             
-    arrows.update()
-    player.update()
+    arrows.update(WORLD_X,WORLD_Y)
+    player.update(WORLD_X, WORLD_Y)
+    
+    camera_x = player.rect.centerx - int(SCREEN_X /2)
+    camera_y = player.rect.centery -int(SCREEN_Y /2)
+    
+    if camera_x <0:
+        camera_x = 0
+    
+    if camera_y <0:
+        camera_y = 0
+    
+    if camera_x > WORLD_X - SCREEN_X:
+        camera_x = WORLD_X - SCREEN_X
+        
+    if camera_y > WORLD_Y - SCREEN_Y:
+        camera_y = WORLD_Y - SCREEN_Y
+
     
     if zombie_alive:
         zombie.update(player)
@@ -100,21 +130,29 @@ while running:
                 zombie_alive = True
                 break
     
-    screen.fill(blue)
+    for x in range(0,WORLD_X,128):
+        for y in range(0, WORLD_Y,128):
+        
+            if (int(x/128)+int(y/128)) % 2 ==0:
+                world.blit(terrain,(x,y),dark_grass)
+            else:
+                world.blit(terrain,(x,y),light_grass)
+
+                         
     bow.x = player.rect.left
     bow.y = player.rect.y+105
     bow.rect.center = (bow.x,bow.y)
     
-    player.draw(screen)
+    player.draw(world)
     if zombie_alive:
-        zombie.draw(screen)
+        zombie.draw(world)
     
-    bow.draw(screen)
+    bow.draw(world)
     
     for arrow in arrows:
-        arrow.draw(screen)
+        arrow.draw(world)
            
-    
+    screen.blit(world, (-camera_x, -camera_y))
     pygame.display.flip()
 
     clock.tick(60)  

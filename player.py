@@ -50,9 +50,21 @@ class Player(pygame.sprite.Sprite):
             if event.key == pygame.K_d:
                 self.vx= 0
         
-    def update(self):
+    def update(self, WORLD_X, WORLD_Y):
         self.rect.x += self.vx
         self.rect.y += self.vy
+        
+        if self.rect.left <0:
+            self.rect.left=0
+            
+        if self.rect.right > WORLD_X:
+            self.rect.right = WORLD_X
+            
+        if self.rect.top <0:
+            self.rect.top=0
+            
+        if self.rect.bottom > WORLD_Y:
+            self.rect.bottom = WORLD_Y
         
     def draw (self,screen):
         x = self.rect.x-8

@@ -31,14 +31,14 @@ class Arrow(pygame.sprite.Sprite):
         
          
     
-    def update(self):
+    def update(self, WORLD_X, WORLD_Y):
         self.x += self.vx
         self.y += self.vy
         self.rect.centerx=int(self.x)
         self.rect.centery=int(self.y) #move actual player
         
-        if (self.rect.right < 0 or self.rect.left > 640
-            or self.rect.bottom < 0 or self.rect.top > 640):
+        if (self.rect.right < 0 or self.rect.left > WORLD_X
+            or self.rect.bottom < 0 or self.rect.top > WORLD_Y):
             self.kill()
     
      
