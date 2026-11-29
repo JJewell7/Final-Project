@@ -57,8 +57,32 @@ running = True
 player = Player(200,300)
 zombie = Zombie(400,300)
 zombie_alive = True
+
 bow =Bow((player.rect.left,player.rect.y+105))
+
 arrows=pygame.sprite.Group()
+arrow_count = 10
+arrow_pic = pygame.image.load("arrow.png").convert_alpha()
+arrow_pic=pygame.transform.scale(arrow_pic,(64,64))
+
+generated_arrows = []
+
+for i in range(5):
+    arrow_x = random.randint(0,WORLD_X - 64)
+    arrow_y = random.randint(0,WORLD_Y -64)
+    
+    arrow_rect = pygame.Rect(arrow_x,arrow_y, 64,64)
+    generated_arrows.append(arrow_rect)
+
+arrow_font = pygame.font.Font("ARMY RUST.ttf", 30)
+
+heart_pic = pygame.image.load("heart.png")
+heart_pic.set_colorkey((255,0,255))
+heart_pic = pygame.transform.scale(heart_pic,(40,40))
+
+last_damage = -1000
+damage_cooldown = 100
+
 
 terrain = pygame.image.load("spritesheet_tiles.png").convert_alpha()
 dark_grass = (640,128,128,128)
@@ -80,16 +104,34 @@ while running:
        
         
         if event.type == pygame.MOUSEBUTTONDOWN:
-            arrow_x = bow.x + (bow.vx/ARROW_SPEED) *64
-            arrow_y = bow.y +(bow.vy/ARROW_SPEED) *64
-            arrow = Arrow((arrow_x,arrow_y),bow.vx,bow.vy)
-            arrows.add(arrow)
+            if arrow_count >0:
+                arrow_x = bow.x + (bow.vx/ARROW_SPEED) *64
+                arrow_y = bow.y +(bow.vy/ARROW_SPEED) *64
+                arrow = Arrow((arrow_x,arrow_y),bow.vx,bow.vy)
+                arrows.add(arrow)
+                
+                arrow_count -=1
             
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running=False
             
     arrows.update(WORLD_X,WORLD_Y)
     player.update(WORLD_X, WORLD_Y)
+    
+    for arrow_rect in generated_arrows[:]:
+        if player.rect.colliderect(arrow_rect):
+            arrow_count +=1
+            generated_arrows.remove(arrow_rect)
+        
+            while True:
+                arrow_x = random.randint(0,WORLD_X-64)
+                arrow_y = random.randint(0,WORLD_Y -64)
+            
+                new_arrow = pygame.Rect(arrow_x, arrow_y, 64,64)
+            
+                if not new_arrow.colliderect(player.rect):
+                    generated_arrows.append(new_arrow)
+                    break
     
     camera_x = player.rect.centerx - int(SCREEN_X /2)
     camera_y = player.rect.centery -int(SCREEN_Y /2)
@@ -109,6 +151,16 @@ while running:
     
     if zombie_alive:
         zombie.update(player)
+        
+        if player.rect.colliderect(zombie.rect):
+            current_time = pygame.time.get_ticks()
+            
+            if current_time- last_damage>= damage_cooldown:
+                player.health -=1
+                last_damage = current_time
+                
+    if player.health <= 0:
+        running = False
     
     if zombie_alive:  
         for arrow in arrows:
@@ -120,8 +172,8 @@ while running:
                     zombie_alive = False
                 
                     while True:
-                        zombie_x=random.randint(0,547)
-                        zombie_y = random.randint(0,479)
+                        zombie_x=random.randint(0,WORLD_X -93)
+                        zombie_y = random.randint(0,WORLD_Y - 161)
                     
                         zombie = Zombie(zombie_x,zombie_y)
                     
@@ -143,19 +195,60 @@ while running:
     bow.y = player.rect.y+105
     bow.rect.center = (bow.x,bow.y)
     
+    for arrow_rect in generated_arrows:
+        world.blit(arrow_pic, arrow_rect)
     player.draw(world)
     if zombie_alive:
         zombie.draw(world)
     
+    if arrow_count == 0:
+        bow.image = bow.empty_bow
+    else:
+        bow.image = bow.loaded_bow
+        
     bow.draw(world)
     
     for arrow in arrows:
         arrow.draw(world)
            
     screen.blit(world, (-camera_x, -camera_y))
+    
+    arrow_text = arrow_font.render(str(arrow_count), True, (255,255,255))
+    screen.blit(pygame.transform.scale(arrow_pic,(40,40)),(10,10))
+    screen.blit(arrow_text, (55,10))
+    
+    for i in range(player.health):
+        screen.blit(heart_pic,(10+i*45,55))
     pygame.display.flip()
 
     clock.tick(60)  
+if player.health <= 0:
+    game_over_font = pygame.font.Font("ARMY RUST.ttf",80)
+    game_over_text = game_over_font.render("GAME OVER",True,(180,0,0))
+    game_over_rect = game_over_text.get_rect()
+    game_over_rect.center =(320,320)
+    
+    exit_font = pygame.font.Font("ARMY RUST.ttf",30)
+    exit_text = exit_font.render("Press ESC to Exit", True,(255,255,255))
+    exit_rect = exit_text.get_rect()
+    exit_rect.center = (320,380)
+    
+    running = True
+    
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                quit_game()
+                
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                running = False
+                
+        screen.fill((125,95,49))
+        screen.blit(game_over_text, game_over_rect)
+        screen.blit(exit_text,exit_rect)
+        
+        pygame.display.flip()
+        clock.tick(60)
 pygame.quit()
 
                           

@@ -7,8 +7,14 @@ class Bow(pygame.sprite.Sprite):
     def __init__(self,position):
         super().__init__()
         
-        self.orig_image = pygame.image.load("bowArrow.png").convert_alpha()
-        self.image = pygame.transform.rotate(self.orig_image,135)
+        self.loaded_bow = pygame.image.load("bowArrow.png").convert_alpha()
+        self.empty_bow = pygame.image.load("bow.png").convert_alpha()
+
+        self.loaded_bow = pygame.transform.rotate(self.loaded_bow,135)
+        self.empty_bow = pygame.transform.rotate(self.empty_bow,135)
+        
+        self.image = self.loaded_bow
+        
         self.rect = self.image.get_rect(center=position)
         
         self.x = self.rect.centerx

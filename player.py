@@ -19,6 +19,7 @@ class Player(pygame.sprite.Sprite):
         
         self.vx = 0
         self.vy = 0
+        self.health=5
     
     def handle_event(self,event):
         
