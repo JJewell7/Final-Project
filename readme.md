@@ -4,7 +4,7 @@ Made Jaxson Jewell
 
 Thanks to Dr. Donnal
 
-*Instructions - 
+# Instructions - 
 WASD to move player
 Move and click mouse to shoot arrow
 
@@ -13,7 +13,7 @@ Player starts with 5 hearts - Each time a zombie touches you 1 heart is lost
 Lose all 5 hearts GAME OVER
 
 
-# Code Achievements
+## Code Achievements
 
 
 
