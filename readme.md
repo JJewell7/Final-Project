@@ -1,5 +1,7 @@
 # Archer Apocalypse
 
+A Zombie Apocalypse has spread accross the whole world and now you must fight to survive the brain eating zombies with your heroic bow!
+
 Made Jaxson Jewell
 
 Thanks to Dr. Donnal
