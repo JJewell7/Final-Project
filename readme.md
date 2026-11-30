@@ -15,8 +15,7 @@ Lose all 5 hearts GAME OVER
 
 # Code Achievements
 
-You may select any combination of the achievements below to earn 33 points
-towards your project grade. You may earn up to 3 bonus points by over achieving ☺
+
 
 Mouse Master:  (2)
 Click to fire arrow - Arrow travels in direction of mouse click
