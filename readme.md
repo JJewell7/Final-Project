@@ -1,5 +1,7 @@
 # Archer Apocalypse
 
+A Zombie Apocalypse has spread accross the whole world and now you must fight to survive the brain eating zombies with your heroic bow!
+
 Made Jaxson Jewell
 
 Thanks to Dr. Donnal
@@ -29,7 +31,7 @@ Tiler: (2)
 Alternating tiles from spritesheet to see world movement
 
 Sound Blaster:  (2)
-Arrow sound effect when you shoot
+Arrow sound effect when you shoot, zombie and player deaths
 
 Healthy Eater:  (4)
 Randomly generated arrows around world add to players arrow count
