@@ -61,7 +61,12 @@ zombie_alive = True
 bow =Bow((player.rect.left,player.rect.y+105))
 
 arrows=pygame.sprite.Group()
+
 arrow_count = 10
+arrow_sound = pygame.mixer.Sound("arrow_sound.mp3")
+kill_count = 0
+
+
 arrow_pic = pygame.image.load("arrow.png").convert_alpha()
 arrow_pic=pygame.transform.scale(arrow_pic,(64,64))
 
@@ -81,7 +86,7 @@ heart_pic.set_colorkey((255,0,255))
 heart_pic = pygame.transform.scale(heart_pic,(40,40))
 
 last_damage = -1000
-damage_cooldown = 100
+damage_cooldown = 1000
 
 
 terrain = pygame.image.load("spritesheet_tiles.png").convert_alpha()
@@ -93,13 +98,17 @@ light_grass = (768,128,128,128)
 camera_x = 0
 camera_y=0
 
+pygame.mixer.music.load("background_music.mp3")
+pygame.mixer.music.set_volume(0.3)
+pygame.mixer.music.play(-1)
+
 while running:
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             quit_game()
         player.handle_event(event)
-        bow.handle_event(event)
+        bow.handle_event(event, camera_x,camera_y)
        
        
         
@@ -111,6 +120,7 @@ while running:
                 arrows.add(arrow)
                 
                 arrow_count -=1
+                arrow_sound.play()
             
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             running=False
@@ -170,6 +180,7 @@ while running:
                 
                 if zombie.health <= 0:
                     zombie_alive = False
+                    kill_count +=1
                 
                     while True:
                         zombie_x=random.randint(0,WORLD_X -93)
@@ -219,6 +230,9 @@ while running:
     
     for i in range(player.health):
         screen.blit(heart_pic,(10+i*45,55))
+        
+    kill_text=arrow_font.render(f"Kills: {kill_count}", True,(255,255,255))
+    screen.blit(kill_text,(480,10))
     pygame.display.flip()
 
     clock.tick(60)  

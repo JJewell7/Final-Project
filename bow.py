@@ -22,9 +22,9 @@ class Bow(pygame.sprite.Sprite):
         self.vx = 0
         self.vy = 0
         
-    def handle_event(self,event):
+    def handle_event(self,event,camera_x,camera_y):
         if event.type == pygame.MOUSEBUTTONDOWN:
-            degrees = self.get_angle(event.pos)
+            degrees = self.get_angle(event.pos,camera_x,camera_y)
             rad_angle = math.radians(degrees)
             
             self.vy = -1*ARROW_SPEED*math.sin(rad_angle)
@@ -35,13 +35,13 @@ class Bow(pygame.sprite.Sprite):
 
         
     
-    def get_angle(self,mouse_position):
+    def get_angle(self,mouse_position, camera_x, camera_y):
                   
         player_x = self.rect.centerx
         player_y = self.rect.centery
             
-        cursor_x = mouse_position[0]
-        cursor_y = mouse_position[1]
+        cursor_x = mouse_position[0] +camera_x
+        cursor_y = mouse_position[1]+ camera_y
             
         delta_y=player_y - cursor_y # y values are flipped
         delta_x = cursor_x - player_x

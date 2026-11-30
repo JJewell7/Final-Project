@@ -1,5 +1,5 @@
 import pygame
-ZOMBIE_SPEED = 1
+ZOMBIE_SPEED = 1.5
 
 class Zombie(pygame.sprite.Sprite):
     def __init__(self, x,y):
