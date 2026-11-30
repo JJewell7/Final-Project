@@ -3,10 +3,12 @@ import math
 
 PLAYER_SPEED =5
 
+#Creates Player Class
 class Player(pygame.sprite.Sprite):
     def __init__(self, x,y):
         super().__init__()
         
+        #Body Parts of Player from Spritesheet
         self.image = pygame.image.load("spritesheet_characters.png").convert_alpha()
         
         
@@ -15,12 +17,15 @@ class Player(pygame.sprite.Sprite):
         self.arm = (276,0,28,66)
         self.legs =(214,119,28,56)
         
+        #Players Rectangle
         self.rect = pygame.Rect(x+8,y,85,161)
         
+        #Starting velocity and health
         self.vx = 0
         self.vy = 0
         self.health=5
     
+    #WASD Player Movement
     def handle_event(self,event):
         
         if event.type == pygame.KEYDOWN:
@@ -36,7 +41,8 @@ class Player(pygame.sprite.Sprite):
                 
             if event.key == pygame.K_d:
                 self.vx= PLAYER_SPEED
-                
+        
+        #Movement is stopped when WASD released        
         if event.type == pygame.KEYUP:
             
             if event.key == pygame.K_w:
@@ -50,7 +56,8 @@ class Player(pygame.sprite.Sprite):
                 
             if event.key == pygame.K_d:
                 self.vx= 0
-        
+    #Updates player position in world using velocity
+    # Keeps player in the world boundaires
     def update(self, WORLD_X, WORLD_Y):
         self.rect.x += self.vx
         self.rect.y += self.vy
@@ -66,7 +73,8 @@ class Player(pygame.sprite.Sprite):
             
         if self.rect.bottom > WORLD_Y:
             self.rect.bottom = WORLD_Y
-        
+    
+    #Displays the actual player    
     def draw (self,screen):
         x = self.rect.x-8
         y = self.rect.y

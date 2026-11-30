@@ -1,10 +1,12 @@
 import pygame
 ZOMBIE_SPEED = 1.5
 
+#Creates Zombie Class
 class Zombie(pygame.sprite.Sprite):
     def __init__(self, x,y):
         super().__init__()
         
+        #Body Parts of Zombie from Spritesheet
         self.image = pygame.image.load("spritesheet_characters.png").convert_alpha()
         
         
@@ -13,12 +15,15 @@ class Zombie(pygame.sprite.Sprite):
         self.zom_arm = (254,119,28,66)
         self.zom_legs =(214,119,28,56)
         
+        #Zombie Rectangle
         self.rect = pygame.Rect(x+8,y,85,161)
         
+        #Zombie starting velocity and health
         self.vx=0
         self.vy = 0
         self.health = 3
-        
+    
+    #Moves zombie based on where player is    
     def update(self,player):
         if player.rect.centerx> self.rect.centerx:
             self.vx = ZOMBIE_SPEED
@@ -37,10 +42,12 @@ class Zombie(pygame.sprite.Sprite):
                 
         else:
             self.vy = 0
-                
+        
+        #Zombies rectangle = zombie        
         self.rect.x += self.vx
         self.rect.y += self.vy
-        
+    
+    #Displays actual zombie    
     def draw (self,screen):
         x = self.rect.x-8
         y = self.rect.y
