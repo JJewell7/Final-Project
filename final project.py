@@ -98,8 +98,8 @@ heart_pic.set_colorkey((255,0,255))
 heart_pic = pygame.transform.scale(heart_pic,(40,40))
 
 #Damage cooldown for zombie
-last_damage = -1000
-damage_cooldown = 1000
+zombie_hit = -1000
+zombie_cooldown = 1000
 
 #Grass Grid 
 terrain = pygame.image.load("spritesheet_tiles.png").convert_alpha()
@@ -107,7 +107,7 @@ dark_grass = (640,128,128,128)
 light_grass = (768,128,128,128)
 
 
-#Camera starting position for world movement
+#Initalizes camera starting position at 0,0 in the world
 camera_x = 0
 camera_y=0
 
@@ -164,7 +164,11 @@ while running:
                 if not new_arrow.colliderect(player.rect):
                     generated_arrows.append(new_arrow)
                     break
-    #Camera centered on player
+    #Used to determine where the part of the world that is shown starts
+    # Taking the x and y coordinates of the center of the player relative to the world
+    #Subtracts 320 from that to keep player in the center.
+    #Camera x and y values are the coordinates of the top-left corner of the 640x640 screen
+    #In terms of the 1280 x 1280 world
     camera_x = player.rect.centerx - int(SCREEN_X /2)
     camera_y = player.rect.centery -int(SCREEN_Y /2)
     
@@ -185,14 +189,16 @@ while running:
     if zombie_alive:
         zombie.update(player)
        
-        #If Zombie touches player lose a heart
+        #Gets how long the game has been running 
         if player.rect.colliderect(zombie.rect):
-            current_time = pygame.time.get_ticks()
+            game_time = pygame.time.get_ticks()
             
-            #Zombie can damage at once per second
-            if current_time- last_damage>= damage_cooldown:
+            #Calculates time since last zombie hit if true drops player health
+            if game_time- zombie_hit>= zombie_cooldown:
                 player.health -=1
-                last_damage = current_time
+                
+                #Allows loop to continue running using the 1 second cooldown math
+                zombie_hit = game_time
     
     #Ends game when player health 0           
     if player.health <= 0:
@@ -250,7 +256,11 @@ while running:
     
     for arrow in arrows:
         arrow.draw(world)
-    #Display world based on camera positon     
+    
+    #Blits the 1280x1280 world onto the 640x640 screen, but only displaying the part of the world
+    # calculated by the camera coordinates centering our player
+    #The theres a minus sign because in order for the camera/player to move right
+    #The displayed world would have to shift left so that the player stays in center of screen
     screen.blit(world, (-camera_x, -camera_y))
     
     # Display arrow count
@@ -301,3 +311,4 @@ pygame.quit()
 
                           
         
+
